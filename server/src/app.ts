@@ -8,6 +8,7 @@ import { prisma } from "./lib/prisma.js";
 
 import authRoutes from "./modules/auth/auth.routes.js";
 import adminRoutes from "./modules/admin/admin.routes.js";
+import studentRoutes from "./modules/student/student.routes.js";
 import { notFound } from "./middlewares/not-found.js";
 import { errorHandler } from "./middlewares/error-handler.js";
 
@@ -53,6 +54,11 @@ app.use(
 app.use(
   "/api/v1/institutes/:instituteSlug/admin",
   adminRoutes
+);
+
+// Student routes
+app.use("/api/v1/institutes/:instituteSlug/student",
+  studentRoutes
 );
 
 // 404 handler

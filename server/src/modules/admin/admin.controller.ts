@@ -6,6 +6,8 @@ import type {
   UpdateInstituteSettingsInput,
 } from "./admin.validation.js";
 
+import type { UpdateStudentProfileInput } from "../student/student.validation.js";
+
 import {
   getPendingStudents,
   getPendingTeachers,
@@ -21,6 +23,7 @@ import {
   editAdminProfile,
   getInstituteSettings,
   editInstituteSettings,
+  editStudentProfile
 } from "./admin.service.js";
 
 // Get pending students.
@@ -386,6 +389,35 @@ export const updateInstituteSettingsController = async (
       success: true,
       message: "Institute settings updated successfully",
       institute,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Update a student's profile by an admin.
+export const updateStudentProfileByAdminController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    if (!req.authUser) {
+      throw new AppError("Authentication required", 401);
+    }
+
+    const data = req.body as UpdateStudentProfileInput;
+
+    const studentProfile = await editStudentProfile(
+      req.authUser.instituteId,
+      req.params.userId as string,
+      data
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Student profile updated successfully",
+      studentProfile,
     });
   } catch (error) {
     next(error);

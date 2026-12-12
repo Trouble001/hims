@@ -13,6 +13,8 @@ import {
   updateInstituteSettingsSchema,
 } from "./admin.validation.js";
 
+import { updateStudentProfileSchema } from "../student/student.validation.js";
+
 import {
   getPendingStudentsController,
   getPendingTeachersController,
@@ -28,6 +30,7 @@ import {
   updateAdminProfileController,
   getInstituteSettingsController,
   updateInstituteSettingsController,
+  updateStudentProfileByAdminController,
 } from "./admin.controller.js";
 
 const router = Router({ mergeParams: true });
@@ -85,6 +88,13 @@ router.get(
   "/students/:userId",
   validateUserId,
   getStudentDetailsController
+);
+
+router.patch(
+  "/students/:userId",
+  validateUserId,
+  validateRequest(updateStudentProfileSchema),
+  updateStudentProfileByAdminController
 );
 
 // List all teachers.

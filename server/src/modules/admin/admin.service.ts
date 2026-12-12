@@ -1,6 +1,7 @@
 import { AppError } from "../../errors/app-error.js";
 import type { AccountStatus } from "../../generated/prisma/client.js";
 import type { UpdateAdminProfileInput, UpdateInstituteSettingsInput, } from "./admin.validation.js";
+import type { UpdateStudentProfileInput } from "../student/student.validation.js";
 
 import {
   findPendingStudents,
@@ -16,6 +17,7 @@ import {
   findInstituteSettings,
   updateInstituteSettings,
 } from "./admin.repository.js";
+import { updateStudentProfile } from "../student/student.repository.js";
 
 // List pending student applications.
 export const getPendingStudents = async (instituteId: string) => {
@@ -275,4 +277,23 @@ export const editInstituteSettings = async (
   }
 
   return updateInstituteSettings(instituteId, data);
+};
+
+// Update a student's profile by an admin.
+export const editStudentProfile = async (
+  instituteId: string,
+  userId: string,
+  data: UpdateStudentProfileInput
+) => {
+  const student = await findStudentById(instituteId, userId);
+
+  if (!student) {
+    throw new AppError("Student not found", 404);
+  }
+
+  if (!student.student) {
+    throw new AppError("Student profile not found", 404);
+  }
+
+  return updateStudentProfile(instituteId, userId, data);
 };
